@@ -1,0 +1,280 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+.page {
+  position: relative;
+  width: 578px;
+  height: 794px;
+  margin: 0 auto;
+  background: #ffffff;
+}
+
+/* Main component */
+.dropdown {
+  position: absolute;
+  top: 85px;
+  left: 104px;
+
+  width: 370px;
+  height: 326px;
+
+  padding-top: 10px;
+  padding-bottom: 10px;
+
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 6px;
+
+  box-shadow:
+    0px 8px 15px 0px #1414141f,
+    0px 0px 4px 0px #1414141a;
+
+  overflow: hidden;
+}
+
+/* Row */
+.option-row {
+  width: 370px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 8px 15px 8px 22px;
+
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.option-row:hover {
+  background: #f7f7f7;
+}
+
+.option-label {
+  height: 18px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 130%;
+  letter-spacing: 0;
+
+  color: #1f2128;
+}
+
+/* Scrollable page list */
+.pages-scroll {
+  width: 370px;
+  height: 164px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: #ffffff;
+
+  scrollbar-width: none;
+}
+
+.pages-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Checkbox frame from Figma */
+.checkbox-frame {
+  position: relative;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide native checkbox */
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Checkbox visual */
+.checkbox-custom {
+  position: relative;
+
+  width: 14px;
+  height: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+
+  transition: none;
+}
+
+/* State 1: unchecked default */
+.checkbox-input:not(:checked) + .checkbox-custom {
+  background: #ffffff;
+  border-color: #dcdcdc;
+}
+
+/* State 2: unchecked hover */
+.checkbox-frame:hover .checkbox-input:not(:checked) + .checkbox-custom {
+  background: #ffffff;
+  border-color: #bdbdbd;
+}
+
+/* State 3: unchecked active */
+.checkbox-frame:active .checkbox-input:not(:checked) + .checkbox-custom {
+  background: #f7f7f7;
+  border-color: #bdbdbd;
+}
+
+/* State 4: checked default */
+.checkbox-input:checked + .checkbox-custom {
+  background: #5087f8;
+  border-color: #5087f8;
+}
+
+/* Checkmark */
+.checkbox-input:checked + .checkbox-custom::after {
+  content: "";
+
+  width: 7px;
+  height: 4px;
+
+  border-left: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+
+  transform: rotate(-45deg);
+  margin-top: -1px;
+}
+
+/* State 5: checked hover */
+.checkbox-frame:hover .checkbox-input:checked + .checkbox-custom {
+  background: #2469f6;
+  border-color: #2469f6;
+}
+
+/* State 6: checked active */
+.checkbox-frame:active .checkbox-input:checked + .checkbox-custom {
+  background: #1f5eea;
+  border-color: #1f5eea;
+}
+
+/* State 7: disabled unchecked */
+.checkbox-input:disabled + .checkbox-custom {
+  background: #f2f2f2;
+  border-color: #dcdcdc;
+}
+
+/* State 8: disabled checked */
+.checkbox-input:disabled:checked + .checkbox-custom {
+  background: #dcdcdc;
+  border-color: #dcdcdc;
+}
+
+.checkbox-input:disabled:checked + .checkbox-custom::after {
+  border-left-color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* Keyboard focus */
+.checkbox-input:focus-visible + .checkbox-custom {
+  outline: 2px solid #8bb3ff;
+  outline-offset: 2px;
+}
+
+/* Empty space between scroll area and button frame */
+.empty-space {
+  width: 370px;
+  height: 40px;
+  background: #ffffff;
+}
+
+/* Button wrapper */
+.button-frame {
+  width: 370px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 15px;
+
+  background: #ffffff;
+}
+
+/* Button */
+.done-button {
+  width: 340px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 20px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: #ffce22;
+  color: #1f2128;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 130%;
+  letter-spacing: 0;
+
+  cursor: pointer;
+  transition: none;
+}
+
+/* Button state 1: default */
+.done-button {
+  background: #ffce22;
+}
+
+/* Button state 2: hover */
+.done-button:hover {
+  background: #ffd84d;
+}
+
+/* Button state 3: active */
+.done-button:active {
+  background: #f2c200;
+}
+
+/* Button focus */
+.done-button:focus-visible {
+  outline: 2px solid #1f2128;
+  outline-offset: 2px;
+}
+
+/* Button disabled */
+.done-button:disabled {
+  background: #f0f0f0;
+  color: #9a9a9a;
+  cursor: not-allowed;
+}
